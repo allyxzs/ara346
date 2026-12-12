@@ -6,13 +6,13 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Instalar o LDC2
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libxml2t64 || sudo apt-get install -y -qq libxml2
+          sudo apt-get install -y -qq libxml2
           curl -fsSL -o /tmp/ldc.tar.xz \
             https://github.com/ldc-developers/ldc/releases/download/v1.40.0/ldc2-1.40.0-linux-x86_64.tar.xz
           mkdir -p "$HOME/ldc2"
