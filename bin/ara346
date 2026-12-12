@@ -1,0 +1,21 @@
+#!/bin/sh
+# Lançador do ARA 346 — Teoria dos Reticulados e Ordens em D.
+# Usa DC (ou LDC) do ambiente, ou "ldc2"/"dmd" do PATH.
+# Requer um compilador D (LDC2 ou DMD); zero dependências externas.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+if [ ! -x build/ara346 ]; then
+  DC_BIN="${DC:-${LDC:-}}"
+  if [ -z "$DC_BIN" ]; then
+    if command -v ldc2 >/dev/null 2>&1; then DC_BIN=ldc2;
+    elif command -v dmd >/dev/null 2>&1; then DC_BIN=dmd;
+    else
+      echo "Erro: compilador D não encontrado (procurei por ldc2/dmd)." >&2
+      echo "Instale o LDC2 (https://github.com/ldc-developers/ldc/releases) ou aponte DC para ele." >&2
+      exit 1
+    fi
+  fi
+  mkdir -p build
+  "$DC_BIN" -O2 -of=build/ara346 src/ara346/*.d || exit 1
+fi
+exec ./build/ara346 "$@"
