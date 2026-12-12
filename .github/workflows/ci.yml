@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar o LDC2
+        run: |
+          curl -fsSL -o /tmp/ldc.tar.xz \
+            https://github.com/ldc-developers/ldc/releases/download/v1.40.0/ldc2-1.40.0-linux-x86_64.tar.xz
+          mkdir -p "$HOME/ldc2"
+          tar xJf /tmp/ldc.tar.xz -C "$HOME/ldc2" --strip-components=1 --no-same-owner
+          echo "$HOME/ldc2/bin" >> "$GITHUB_PATH"
+      - name: Testes
+        run: |
+          chmod +x bin/ara346
+          make test
+      - name: Build
+        run: make build
+      - name: Versão e demo
+        run: |
+          ./bin/ara346 --version
+          ./bin/ara346 demo
+      - name: grafico.svg determinístico
+        run: |
+          make grafico
+          git diff --exit-code assets/grafico.svg
